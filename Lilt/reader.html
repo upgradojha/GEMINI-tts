@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lilt — Gemini Reader</title><link rel="stylesheet" href="reader.css"></head>
+<body>
+<div id="app">
+<header><div class="brand"><img alt="" src="mark.svg">Lilt</div>
+<button id="paste" class="soft" data-icon="plus" aria-label="Add text" title="Add text"><span>Add text</span></button>
+<button id="history" data-icon="history" title="History" aria-haspopup="dialog"><span>History</span></button>
+<button id="settings" data-icon="settings" title="Settings"></button>
+<button id="fullscreen" title="Return to page (Esc)" aria-label="Return to page"></button>
+<div id="tools">
+<button id="browse" class="soft" hidden>Messages</button>
+<label class="picker" id="sourceLabel"><select id="source" aria-label="Reading source"></select></label>
+<button id="refresh" title="Refresh from original page" data-icon="refresh"></button>
+<div class="grow"></div>
+<button id="type" title="Theme and reading settings">Aa</button>
+<button id="edit" title="Edit title and text" data-icon="edit"></button>
+</div>
+</header>
+<main id="scroll">
+<section id="empty" hidden>
+<div class="book" data-icon="book"></div>
+<h1>What shall we read?</h1>
+<p>Open an article or chat and click the Lilt extension. Select a passage first to hear just that part.</p>
+<button class="primary" id="startText" data-icon="plus">Add your own text</button>
+</section>
+<article id="picker" hidden>
+<div id="chatSite"></div><h1 dir="auto" id="chatTitle"></h1>
+<div class="pickBar">
+  <div id="picked" role="status"></div>
+  <div class="pickActions"><button id="allPick">All</button><button id="answersPick">Replies</button><button id="clearPick">Clear</button></div>
+</div>
+<div id="messageList"></div>
+</article>
+<article id="article">
+<div id="byline"></div><h1 dir="auto" id="title"></h1>
+<div id="transcript" dir="auto"></div>
+</article>
+</main>
+<div id="notice" role="status" hidden><span id="message"></span><button title="Dismiss" id="dismiss" data-icon="close"></button></div>
+<footer>
+<div id="choices">
+<button class="soft" id="voice" data-icon="voice"><span></span></button>
+<button class="soft" id="style" data-icon="style"><span></span></button>
+<div class="grow"></div><button id="sync" title="Precise sync" data-icon="sync"></button>
+</div>
+<div id="timeline">
+<canvas id="wave"></canvas><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Seek generated audio">
+</div>
+<div class="line" id="times"><span id="elapsed">0:00</span><button id="state"></button><span id="duration">0:00</span></div>
+<div id="transport">
+<button id="speed" title="Playback speed">1×</button>
+<button id="back" title="Back 10 seconds" data-icon="back"></button>
+<button id="play" title="Read aloud" class="primary"></button>
+<button id="forward" title="Forward 10 seconds" data-icon="forward"></button>
+<button id="save" data-icon="save" title="Save recording or subtitles"></button>
+</div>
+</footer>
+</div>
+<dialog id="modal"><div class="line heading"><h2 id="heading"></h2><button data-icon="close" id="close" title="Close"></button></div>
+<form id="form">
+<section id="historyPane" hidden>
+<input id="findHistory" type="search" aria-label="Search history" placeholder="Search your recordings" autocomplete="off" hidden>
+<p id="historyStatus" role="status"></p>
+<p id="historyEmpty" hidden></p>
+<div id="historyList"></div>
+<details id="earlier" hidden><summary>Earlier audio</summary>
+<p class="hint">These older clips have no saved transcript. Play them here or reopen the original selection to enable word tracking.</p>
+<audio id="earlierPlayer" controls hidden></audio>
+<div id="earlierList"></div>
+</details>
+</section>
+<section id="editor" hidden>
+<label>Recording title<input id="newTitle" placeholder="Use the first line" maxlength="200"></label>
+<label>Text<textarea rows="10" id="newText" required placeholder="Paste a chat, notes or an article…"></textarea></label>
+<p class="hint">Only the text is spoken. The title becomes the filename.</p>
+</section>
+<section id="prefs" hidden>
+<label>Gemini API key<input id="key" type="password" placeholder="Paste your key" autocomplete="off" spellcheck="false"></label>
+<div class="line"><label class="check"><input type="checkbox" id="remember">Remember on device</label><a href="https://aistudio.google.com/apikey" rel="noopener noreferrer" target="_blank">Get key ↗</a></div>
+<p class="hint">Session only by default. A remembered key is stored unencrypted in this Chrome profile.</p>
+<label>Speech model<select id="model"><option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</option><option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS</option></select></label>
+<label class="check"><input type="checkbox" id="precise">Precise sync</label>
+<p class="hint">Text goes to Gemini for speech. Precise sync also sends the generated audio to Gemini Transcribe 1 for word timings. Extra charges may apply. <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Pricing ↗</a></p>
+<div class="line"><strong>Save folder</strong><button class="soft" id="pick" type="button" data-icon="folder">Choose</button></div>
+<p id="folder" class="hint"></p>
+<button type="button" id="folderTab" class="soft" hidden>Open folder setup tab</button>
+<label class="check"><input type="checkbox" id="auto">Auto-save completed recordings</label>
+<p class="hint">One folder per recording, grouped by topic. Only the final WAV and SRT are saved to Music.</p>
+<details><summary>History and local audio</summary>
+<label class="check"><input type="checkbox" id="keepHistory">Save listening history</label>
+<p class="hint">Keep the selected text, voices and listening position on this device. Remove an entry from History to forget it. Audio files are separate.</p>
+<label class="check"><input type="checkbox" id="cache">Reuse local audio</label>
+<p class="hint">Unfinished audio stays in Chrome. Completed recordings use one combined WAV and SRT. Cached playback needs no key.</p>
+<button id="clearAudio" type="button" class="soft">Clear browser cache</button>
+<p id="clearNote" class="hint" role="status"></p>
+</details>
+<details><summary>Chrome Reading Mode</summary>
+<p class="hint">After generating a recording, open Save and enable the Lilt voice. Choose it in Chrome’s Reading Mode if available. Only matching passages play. The Lilt reader works even when Chrome hides extension voices.</p>
+<button type="button" id="disable" class="soft" hidden>Disable shared voice</button></details>
+</section>
+<section id="sound" hidden>
+<label>Speakers<select id="voiceMode"><option value="one">1 speaker</option><option value="paragraph">2 speakers · Alternate paragraphs</option><option value="role">2 speakers · You and assistant</option></select></label>
+<div class="voicePair">
+<label><span id="firstVoice">Voice</span><select id="speaker"></select></label>
+<label id="otherVoice" hidden><span id="secondVoice">Speaker 2</span><select id="speaker2"></select></label>
+</div>
+<p class="hint" id="modeHint" hidden></p>
+<label>Speaking style<select id="preset"></select></label>
+<p class="hint" id="description"></p>
+<label id="customBox">Custom direction<textarea id="custom" rows="4" maxlength="500" placeholder="Deep, gentle, like a teacher explaining a difficult concept. Pause after important points."></textarea></label>
+<p class="hint">Changing the voice or style starts a fresh recording on your next play.</p>
+</section>
+<section id="display" hidden>
+<label>Text size<select id="size"></select></label>
+<label>Typeface<select id="font"><option value="serif">Serif</option><option value="sans">Sans serif</option></select></label>
+<label>Theme<select id="theme"><option value="lagoon">Lagoon</option><option value="bloom">Bloom</option><option value="mango">Mango</option><option value="aurora">Aurora</option><option value="light">Paper</option><option value="dark">Night</option></select></label>
+<div id="palettes" role="group" aria-label="Preview a colour theme"><button type="button" data-palette="lagoon" aria-label="Lagoon" title="Lagoon"></button><button type="button" data-palette="bloom" aria-label="Bloom" title="Bloom"></button><button type="button" data-palette="mango" aria-label="Mango" title="Mango"></button><button type="button" data-palette="aurora" aria-label="Aurora" title="Aurora"></button><button type="button" data-palette="light" aria-label="Paper" title="Paper"></button><button type="button" data-palette="dark" aria-label="Night" title="Night"></button></div>
+<label>Highlight<select id="highlight"><option value="word">Word</option><option value="line">Sentence</option><option value="off">Off</option></select></label>
+<label class="check"><input type="checkbox" id="follow">Follow the spoken text</label>
+</section>
+<section id="rates" hidden><label>Playback speed<select id="rate"></select></label><p class="hint">Speed changes affect playback only. Saved audio keeps its original pace.</p></section>
+<section id="export" hidden>
+<label>Filename<input id="name" maxlength="160" required></label>
+<p class="hint" id="destination"></p>
+<button type="button" class="soft wide" id="saveAs" data-icon="folder">Save WAV as…</button>
+<button type="button" class="soft wide" id="subs" data-icon="text">Save subtitles (.srt)</button>
+<button type="button" class="soft wide" id="share" data-icon="book">Enable Reading Mode voice</button>
+<p class="hint" id="sharing">Temporarily makes this recording available as a local Chrome voice for 30 minutes. Other speech clients can play matching text. Availability varies.</p>
+</section>
+<section id="confirm" hidden><p id="warning"></p></section>
+<p id="error" role="alert" hidden></p>
+<button class="primary wide" id="apply" type="submit">Done</button>
+</form></dialog>
+<script type="module" src="reader.js"></script>
+</body></html>
