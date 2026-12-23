@@ -1,205 +1,125 @@
-Lilt — Gemini Reader
-Chrome desktop 120 or newer  /  Version 1.4.0
+![Lilt — Gemini Reader. Listen to the parts you pick.](docs/assets/lilt.png)
 
-QUICK START
+# Lilt · Gemini TTS for Chrome
 
-Alt+Shift+L  Open or hide the reader
-Esc          Close a dialog or pause and return to the original page
-Aa           Preview themes, fonts and highlighting
-History      Resume from your last highlighted word
+Turn a long chat into a conversation you can listen to. Pick the questions and answers you want, give each speaker a voice, and follow the highlighted words in the same tab. Press **Esc** to return to the page. Open **History** later to pick up where you left off.
 
-INSTALL
+**v1.4.0** · Chrome desktop 120+ · Manifest V3 · Bring your own Gemini API key · No build step
 
-1. For an update, follow the next section. For a first install, extract the ZIP. Keep the extracted Lilt folder in a permanent location.
-2. Open chrome://extensions in Chrome. Turn on Developer mode.
-3. Click Load unpacked and choose the Lilt folder containing manifest.json.
-4. Open Chrome’s extensions menu and pin Lilt.
+[Install](#install) · [Try a conversation](#try-a-conversation) · [Controls](#controls) · [API usage](#api-usage) · [Recordings](#recordings) · [Troubleshooting](#troubleshooting)
 
-UPDATING FROM AN EARLIER VERSION
+![Aurora reader preview showing Charon asking about binary search, Kore answering, the highlighted word “target” and the playback controls.](docs/assets/reader.png)
 
-Save any open recording and close Lilt. Replace the contents of your
-existing unpacked Lilt folder with the contents of the new Lilt folder.
-Keep the same path. In chrome://extensions, click Reload on the Lilt card.
+**Try the [interactive demo](docs/Lilt-Demo.html)** by downloading the HTML file and opening it in Chrome. Press **Resume** to watch the highlight move. Choose **Messages** to change the selection, or **Aa** to try a theme. The demo is silent and makes no API calls.
 
-HISTORY AND RESUME
+*The images in this guide are UI illustrations based on Lilt’s controls and colours. The demo uses the extension’s HTML, CSS and reading controls with sample data and simulated playback.*
 
-• Open Lilt on any page and click the clock in the top toolbar. History
-  lists saved readings with the most recent first. You can see the title,
-  voices, date, word number and a preview starting at your last word.
-  A search box appears once four or more readings have been saved.
-• Select Resume to continue from the beginning of your last highlighted
-  word. Completed recordings show Replay. You do not need the original tab.
-  Lilt saves your place as the highlighted word changes, on pause, when
-  switching readings and when the reader closes.
-• History restores your selected paragraphs, speaker assignments and
-  available timings. Word positions are approximate when timing was
-  estimated. Very similar or repeated words may also affect alignment.
-• Resume only uses local audio for generated parts. If a saved part is
-  unavailable, Lilt stops and tells you. Reconnect your original folder
-  instead of generating again. Unheard text without saved audio follows
-  the normal 20% and 80% rules as you continue listening.
-• Earlier audio lists older cached clips from version 1.2. Those clips
-  had no saved text or bookmark. Reopen the original selection with the
-  same voice and style to build a new history entry from matching audio.
-• History is stored in this Chrome profile on this device. Keep the
-  extension installed and update the original folder in place. Clearing
-  extension data or removing the extension can erase your history.
-• In Settings → History and local audio, uncheck Save listening history to
-  stop recording new positions. Use the small × next to a recording and
-  confirm Remove to forget its text and position. Audio is kept separately.
-  Leave Reuse local audio enabled for reliable local playback. Without
-  cached audio or folder auto-save, recordings cannot be restored.
+## Install
 
-OPEN, HIDE AND RESUME
+1. Download the project with **Code → Download ZIP** and extract it to a permanent folder. If you already have the extension ZIP, extract that instead.
+2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
+3. Click **Load unpacked** and select the folder that directly contains `manifest.json`. In the packaged extension, that folder is `Lilt/`.
+4. Pin **Lilt** from Chrome’s extensions menu. Open an article or chat and click the icon, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>.
+5. Open **Settings** using the sliders icon. Paste a [Gemini API key](https://aistudio.google.com/apikey) and click **Save settings**. Leave **Remember on device** off to keep the key for this browser session only.
 
-• On an ordinary website, click the Lilt icon or press Alt+Shift+L. The
-  reader fills the current tab. Your original page stays underneath.
-  If the shortcut is already taken, assign it in chrome://extensions/shortcuts.
-• Esc or × pauses and hides Lilt. Esc closes an open dialog first.
-  Click Lilt again on the same page, then press Resume to continue.
-  The audio, chosen messages and scroll position stay in the same reader.
-  Reloading the page or navigating away removes this view. Use History
-  to restore a saved recording after closing or reloading a tab.
-• To read a new passage, select it and right-click → Read selection with
-  Lilt. To pick up new messages in the same chat, use Refresh in Lilt.
-• For restricted pages, or if the page blocks embedding, right-click the
-  Lilt toolbar icon → Read in side panel. Paste text there if necessary.
-• Aa opens reading preferences. Try Lagoon, Bloom, Mango, Aurora, Paper
-  or Night. Click a swatch to preview and Done to keep it. Resizing the
-  browser reflows the text and controls. Chrome's toolbar stays available.
+**First listen** — Highlight one paragraph on a webpage, right-click it, choose **Read selection with Lilt**, then press **Read aloud**. A short passage lets you check the voice before generating a longer recording.
 
-FIRST RECORDING
+<details>
+<summary><strong>See Settings and set up automatic saving</strong></summary>
 
-1. Open an article or chat. Select a short paragraph for your first test.
-   Click Lilt in the toolbar or right-click the selection and choose
-   “Read selection with Lilt”.
-2. Open Settings. If the key field is empty, enter your Gemini API key.
-   Get a key at https://aistudio.google.com/apikey
-   Leave “Remember on device” off for session-only storage.
-3. In Settings → Save folder, use Choose to select or create Desktop →
-   Music. Folder setup opens a separate setup tab when initiated from the
-   in-page reader. Select Choose folder there and grant write access.
-   Return to the reader and save your settings. Auto-save turns on when
-   you choose a folder. Chrome can ask for permission again later.
-4. Review the text. Change the source in the top-left list, or use the
-   pencil to edit the recording title and text. Add text also accepts notes.
-5. Click the voice or style pill. Pick a preset or choose Custom and write
-   a direction such as “Warm, low register, natural pauses after key ideas”.
-   For Hindi and English notes, try Charon with the Hinglish preset.
-   Style changes delivery. They do not translate or rewrite the passage.
-6. Press Read aloud. For chats, choose your messages and press Read selected.
-   Keep the source tab open until saving finishes. Hiding the reader
-   pauses playback and future requests. An in-flight request may finish.
+<p align="center"><img src="docs/assets/setup.png" width="420" alt="Settings showing the empty API key field, model selector, Precise sync and Save folder controls"></p>
 
-PICK A CONVERSATION
+Under **Save folder**, click **Choose**. From the in-page reader, this opens a temporary setup tab. Click **Choose folder**, select or create a folder such as `Desktop/Music`, and allow write access. Return to Lilt, confirm **Auto-save completed recordings** is checked, and click **Save settings**.
 
-• Open a chat and click Lilt. Each loaded question and reply has its own
-  preview. Press the small play icon for just that message. Tick several
-  messages and press Read selected once to hear them in conversation order.
-• Expand a message with its arrow to read the full text or pick individual
-  paragraphs. Use All, Replies or Clear to change many selections at once.
-  Return to Messages to change your selection. If you highlighted page
-  text before opening Lilt, that selection opens first.
-• Only messages loaded on the webpage can appear. If earlier turns are
-  missing, load them on the original page and click Refresh in Lilt. On
-  unsupported websites, use a text selection or Add text.
-• Click 1 speaker to choose another mode. In Alternate paragraphs, the
-  selected paragraphs alternate between the two voices in order. In You
-  and assistant, each role keeps its own voice. Pasted text without chat
-  roles uses paragraph switching. Choose two different voices and Apply.
-  Lilt reads the selected words as written. Voice labels are silent.
+</details>
 
-PLAYBACK AND COST CONTROL
+## Try a conversation
 
-• Lilt divides the whole selection into five parts by word count. The first
-  part is roughly 20%. At 80% playback of the current part, the next part
-  becomes eligible. A long part may need several shorter Gemini requests.
-  Fewer than five words are read in one-word parts. Small sections may
-  have audible pauses while Gemini prepares the next part.
-• Browsing and ticking boxes makes no Gemini requests. Pause prevents new
-  parts from starting. A request already sent may finish and incur cost.
-  The Stop label cancels active generation. Press Play to resume.
-  Generate first part prepares the opening portion without playing it.
-• Click a generated word or drag the waveform to seek in available audio.
-  The arrows skip ten seconds. Playing after a forward seek counts toward
-  the 80% threshold. Speed only affects playback, not saved audio.
-• Aa changes text size, theme, typeface, highlighting and auto-scroll.
-  Manual scrolling temporarily suspends following.
+Suppose you want to review binary search on a walk. The first four messages explain the idea and give an example. The fifth asks for Python code. Leave that last message unchecked and Lilt will read the explanation without the code request.
 
-LOCAL AUDIO AND REPLAY
+![Message picker preview with four of five messages selected, the code request unchecked, and the Read selected button.](docs/assets/messages.png)
 
-• Leave Reuse local audio enabled. Before requesting speech, Lilt checks
-  the local cache using the text, voice, model, style and speaker turns.
-  A match skips both Gemini speech and transcription. Speed and display
-  preferences can change freely. Changing the voice, model, style or
-  selection can require new speech.
-• During generation, Lilt keeps unfinished audio in Chrome. As soon as
-  the last piece is ready, Lilt combines the WAV and generates matching
-  SRT subtitles. The local cache now holds that pair plus small timing
-  and location records. Playback reads the correct ranges of the WAV.
-• With auto-save enabled, each finished recording gets a folder, for example
-  Music / LeetCode / 2104. Sum of Subarray Ranges - 7d31ae6c /
-      2104. Sum of Subarray Ranges.wav
-      2104. Sum of Subarray Ranges.srt
-  The short ID distinguishes recordings with similar titles. Replaying a
-  matching saved recording reuses it. Older files are left untouched.
-• Folder groups include LeetCode, Programming, Databases, Study, Chats,
-  Articles and Other. Local rules use the site, title and keywords.
-  They can misclassify mixed topics. No model request is made for sorting.
-• Use Save WAV + SRT to save a complete recording if you chose the Music
-  folder after listening. A manual partial export saves a separate copy
-  only when requested. Individual WAV or subtitle exports are available.
-  Without folder access, Chrome may send these exports to Downloads and
-  may ask you to allow multiple downloads.
-• Clear browser cache removes Chrome's cached audio and subtitle files.
-  History, folder references and files in Music remain. Keep the original
-  files, paths, extension and Chrome profile to allow recovery. A missing
-  linked WAV is reported before a replacement request. If needed, select
-  the original Music folder again. Lilt can also read older matching
-  files in the Lilt parts folder. New recordings never write to that folder.
-• WAV files take about 2.9 MB per minute per copy. Allow room in Chrome
-  and your selected Music folder. A disk-full or interrupted save may
-  leave incomplete files. Use Save again once space is available.
+1. **Choose the text.** Open a chat without highlighting any text first. Check individual messages, expand a message to select paragraphs, or choose **Replies** for assistant answers only. Lilt keeps the original order.
+2. **Assign the voices.** Click **1 speaker** and choose **2 speakers · You and assistant**. Try **Charon** for your questions and **Kore** for answers. Pick **Professor** and click **Apply**.
+3. **Start listening.** Click **Read selected (4)**. Click a word in the generated audio to hear that part again. To hear just one message, use the play icon beside it.
+4. **Make it comfortable.** Open **Aa** and choose a theme, text size and typeface. Select word or sentence highlighting, or turn it off. **Follow the spoken text** scrolls as you listen.
 
-OPTIONAL CHROME READING MODE VOICE
+| Voice & style | Reading view |
+|:---:|:---:|
+| ![Two voices assigned by chat role with Professor selected](docs/assets/voices.png) | ![Mango theme with word highlighting and automatic scrolling enabled](docs/assets/appearance.png) |
 
-Both Lilt views include all playback and export controls. To try
-Chrome’s own Reading Mode, listen until the article is fully generated. Save a copy, then click
-the download button and choose Enable Reading Mode voice. Open Chrome’s
-Reading Mode on the same page and select Lilt Gemini if listed. Try English
-(US or India) or Hindi (India) in the voice menu.
+**For pasted notes**, click **Add text** and separate each speaker’s turn with a blank line. Choose **2 speakers · Alternate paragraphs**. Each paragraph changes voice, even when there are no chat roles.
 
-This local playback voice is experimental. Chrome may filter extension
-voices, change the text or split it differently. Only matching passages from
-the recording can play. No speech client can generate new audio using your
-key. The shared copy is available to Chrome speech clients for up to 30
-minutes. Disable it early in Settings → Chrome Reading Mode. Use Lilt’s
-own player if you cannot see the voice or passages are skipped.
+**For a lecture**, try **1 speaker** with the **Hinglish** preset or select **Custom** and enter a direction such as *“Speak like a patient teacher. Pause after each question. Keep English technical terms clear.”* Style changes delivery. Lilt reads the words you provide without translating them.
 
-COST AND PRIVACY
+## Controls
 
-• Lilt uses Gemini 3.8 Flash TTS by default. Flash-Lite is also available.
-  Precise sync sends each generated WAV section to Gemini Transcribe 1
-  for word timings. Both services use your own Google API quota.
-  Turn off Precise sync before generation to use local timing estimates.
-  Check current prices at https://aistudio.google.com/docs/pricing
-• Speech uses only the selected reading text and your voice directions. The recording
-  title is not added to the spoken text. Requests go directly to Google
-  with interaction storage disabled. Google’s API data terms still apply.
-  Review private text before generating. A remembered key is stored
-  unencrypted in this Chrome profile. Clear the key and save to remove it.
-• The in-page capture passes through Chrome session storage and is
-  removed on handoff. The side panel keeps its latest capture for the window.
-  History stores selected text, the speaking style, voice choices, timings
-  and progress locally. It does not store the API key or unselected chat
-  messages. The History list is unavailable in incognito windows.
-  Folder access and preferences are saved locally. Enabling the optional
-  voice creates a temporary recording in the extension’s local database.
-• Word sync matches recognized words to the original text. Unmatched
-  numbers, punctuation or changed words can have approximate timing.
-  If transcription fails, the reader estimates timing from audio activity.
-• If a quota, key or access error appears, check the Google AI Studio
-  project and billing settings, then resume. An interrupted API request
-  may already count toward your quota.
+| Action | Control |
+| --- | --- |
+| Show or hide Lilt in the current tab | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> or the toolbar icon |
+| Close a dialog, then pause and return to the page | <kbd>Esc</kbd> once per step |
+| Play or pause | <kbd>Space</kbd> with focus in the reading area |
+| Skip ten seconds | <kbd>←</kbd> or <kbd>→</kbd> with focus in the reading area |
+| Jump within generated audio | Click a word or drag the waveform |
+| Change playback speed | Click **1×** and choose 0.5× to 2×. The saved WAV keeps its original pace. |
+| Read alongside the original page | Right-click the extension icon and choose **Read in side panel** |
 
-No build, Node installation or external server is needed.
+## API usage
+
+Lilt divides the selection by word count into up to five parts. For a **1,000-word selection**, it starts with **200 words**. When playback reaches **80% of the first part’s duration**, Lilt can start preparing the next 200 words. The same rule applies to each following part.
+
+![Five parts of 200 words each. At 80 percent playback of part one, preparation of part two begins. The final three parts wait.](docs/assets/progress.png)
+
+- **Previewing and selecting messages** uses no Gemini quota. A long part can require several requests.
+- **Pausing** stops new parts from starting. A request already in flight can finish and count toward your quota. Use **Stop** to cancel active generation.
+- **Precise sync** is on by default. It sends new audio to Gemini Transcribe 1 for word timings and may cost extra. Turn it off before generating to use local estimates. Lilt also estimates timing when transcription fails.
+- **Reuse local audio** checks for matching speech before making a request. Cached matches skip both speech and transcription. Changing the text, voice, speaking style or model can require new audio. Changing the theme or playback speed does not.
+
+The model menu in v1.4.0 lists **Gemini 3.8 Flash TTS** and **Gemini 3.8 Flash-Lite TTS**. Check [Google’s pricing](https://aistudio.google.com/docs/pricing) and model access for your project before a long reading.
+
+## Recordings
+
+### Resume from History
+
+Open **History** and choose **Resume** to restart at the beginning of the last highlighted word. Finished readings show **Replay**. Search appears after four saved readings. You can close the original chat and return from another tab in the same Chrome profile.
+
+<p align="center"><img src="docs/assets/history.png" width="580" alt="History preview with Resume for binary search at word 20 of 66 and Replay for a completed LeetCode reading"></p>
+
+A fully cached recording can play without a key. An unfinished reading may need a key when it reaches new text. If a previously saved part is missing, History stops and asks you to reconnect the original folder. Estimated timings can place the highlight slightly ahead of or behind the voice.
+
+### Save audio and subtitles
+
+With caching enabled, unfinished parts stay in Chrome. Once the final part is ready, Lilt combines the recording. With auto-save on, each completed reading gets its own folder with **one WAV and one SRT**. Keep the tab open until the save finishes.
+
+For example, a recording titled *Binary search* could appear in `Music/Programming/Binary search - 7d31ae6c/` with `Binary search.wav` and `Binary search.srt`. The short ID distinguishes similar recordings. Lilt groups files locally under **LeetCode**, **Programming**, **Databases**, **Study**, **Chats**, **Articles** or **Other**.
+
+<details>
+<summary><strong>See export options and Chrome Reading Mode support</strong></summary>
+
+<p align="center"><img src="docs/assets/export.png" width="420" alt="Save recording dialog with WAV, SRT and optional Chrome Reading Mode voice controls"></p>
+
+Click the download icon to **Save WAV + SRT**. For an unfinished recording, **Save partial WAV** exports only the available audio. You can also export subtitles separately.
+
+**Enable Reading Mode voice** makes a completed recording available to Chrome speech clients for up to 30 minutes. Choose **Lilt Gemini** in Chrome’s Reading Mode if listed. This experimental option can replay matching passages only. The main Lilt reader works independently.
+
+</details>
+
+## Privacy and storage
+
+- Lilt sends selected text and speaking directions directly to Google for speech generation. With Precise sync enabled, it also sends the newly generated audio. Review sensitive passages before pressing Play.
+- **Remember on device** stores the API key **unencrypted** in this Chrome profile. To remove it, clear the key field and save settings. Keep keys out of source files, screenshots and commits.
+- **History** stores selected text, voices, timing information and progress locally. Removing a history entry leaves the audio intact. **Clear browser cache** removes cached audio and subtitles while keeping History and files in your chosen folder. Keep a disk copy of important recordings.
+
+## Troubleshooting
+
+| Problem | What to try |
+| --- | --- |
+| Earlier chat messages are missing | Load those messages on the original page, then use **Refresh** in Lilt. If the site’s layout is unsupported, select text manually or use **Add text**. |
+| The shortcut does nothing | Check `chrome://extensions/shortcuts`. On a restricted page, try **Read in side panel** and paste the text. |
+| The highlight drifts | Check **Precise sync** before generating new speech. Numbers, repeated words and punctuation can still affect alignment. |
+| Resume reports missing audio | Reconnect the original save folder and restore any renamed or moved WAV. Keep the same Chrome profile. |
+| A request fails | Check the API key, model access and quota. After the issue is resolved, choose **Retry part**. |
+
+**Updating an unpacked installation** — Save any open recording, replace the files in the existing extension folder, and click **Reload** at `chrome://extensions`. Keep the original folder path. Uninstalling can erase local history and cached audio.
+
+[Back to top](#lilt--gemini-tts-for-chrome)
